@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sepol Creative — Criativos que Vendem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #080808; --surface: #0f0f0f; --surface2: #161616; --surface3: #1e1e1e;
+    --border: rgba(255,255,255,0.07); --text: #f0ece4; --muted: #7a7570;
+    --accent: #FF5C3A; --accent2: #FF8A50; --accent-glow: rgba(255,92,58,0.13);
+    --grad: linear-gradient(135deg, #FF3C2F, #FF8A50);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.025; pointer-events: none; z-index: 9999; }
+
+  .cursor { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 10000; transform: translate(-50%,-50%); mix-blend-mode: difference; transition: transform 0.12s; }
+  .cursor-ring { width: 36px; height: 36px; border: 1px solid rgba(255,92,58,0.45); border-radius: 50%; position: fixed; pointer-events: none; z-index: 10000; transition: all 0.22s ease; transform: translate(-50%,-50%); }
+
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.1; }
+  .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+
+  /* WA FLOAT */
+  .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 200; background: var(--grad); width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(255,92,58,0.45); text-decoration: none; transition: transform 0.25s, box-shadow 0.25s; animation: wa-pulse 3s ease infinite; }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(255,92,58,0.6); }
+  .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+  @keyframes wa-pulse { 0%,100%{box-shadow:0 8px 32px rgba(255,92,58,0.45)} 50%{box-shadow:0 8px 48px rgba(255,92,58,0.7)} }
+  .wa-tooltip { position: absolute; right: 70px; background: var(--surface3); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; font-size: 13px; white-space: nowrap; color: var(--text); pointer-events: none; opacity: 0; transform: translateX(8px); transition: all 0.25s; }
+  .wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 5%; backdrop-filter: blur(14px); background: rgba(8,8,8,0.75); border-bottom: 1px solid var(--border); transition: padding 0.3s; }
+  .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.01em; }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+  nav ul a:hover { color: var(--text); }
+  .nav-cta { background: var(--grad) !important; color: #fff !important; padding: 10px 22px; border-radius: 3px; font-weight: 600 !important; box-shadow: 0 4px 20px rgba(255,92,58,0.3); transition: opacity 0.2s, transform 0.2s !important; }
+  .nav-cta:hover { opacity: 0.88 !important; transform: translateY(-1px) !important; color: #fff !important; }
+  .nav-mobile { display: none; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 140px 5% 80px; position: relative; overflow: hidden; }
+  .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%); }
+  .hero-glow { position: absolute; width: 700px; height: 500px; background: radial-gradient(ellipse,rgba(255,60,47,0.1) 0%,rgba(255,138,80,0.05) 40%,transparent 70%); top: 5%; left: 25%; pointer-events: none; animation: glow-pulse 7s ease-in-out infinite; }
+  @keyframes glow-pulse { 0%,100%{opacity:0.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.08)} }
+  .hero-content { position: relative; z-index: 1; max-width: 920px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,92,58,0.1); border: 1px solid rgba(255,92,58,0.25); border-radius: 100px; padding: 6px 16px; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 36px; animation: fadeUp 0.8s ease both; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.5s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1.hero-headline { font-size: clamp(42px,7.5vw,92px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; margin-bottom: 28px; animation: fadeUp 0.8s 0.1s ease both; }
+  h1.hero-headline em { font-style: normal; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: clamp(16px,2.2vw,20px); color: var(--muted); max-width: 540px; font-weight: 300; line-height: 1.7; margin-bottom: 48px; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+
+  .btn-primary { background: var(--grad); color: #fff; border: none; padding: 16px 36px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 3px; cursor: pointer; position: relative; overflow: hidden; transition: all 0.25s; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 6px 28px rgba(255,92,58,0.35); }
+  .btn-primary::before { content: ''; position: absolute; top:0; left:-100%; width:100%; height:100%; background: linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent); transition: left 0.4s; }
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,92,58,0.45); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 16px 36px; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-decoration: none; border-radius: 3px; cursor: pointer; transition: all 0.25s; display: inline-flex; align-items: center; gap: 10px; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats { display: flex; gap: 48px; margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--border); animation: fadeUp 0.8s 0.4s ease both; flex-wrap: wrap; }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* MARQUEE */
+  .marquee-section { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 0; overflow: hidden; background: var(--surface); }
+  .marquee-track { display: flex; gap: 56px; animation: marquee 28s linear infinite; width: max-content; }
+  .marquee-item { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 20px; }
+  .marquee-item::after { content: '✦'; color: var(--accent); font-size: 9px; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  section { padding: 120px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { margin-bottom: 72px; }
+  .section-title { font-size: clamp(32px,4.5vw,54px); font-weight: 800; letter-spacing: -0.025em; margin-top: 16px; }
+
+  /* SOBRE */
+  #quem-somos { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-text p { color: var(--muted); font-size: 17px; line-height: 1.8; margin-bottom: 20px; font-weight: 300; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+  .about-visual { position: relative; height: 400px; border-radius: 6px; overflow: hidden; background: var(--surface2); border: 1px solid var(--border); }
+  .about-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 32px; }
+  .v-card { width: 100%; background: var(--surface3); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  .v-bar { height: 7px; border-radius: 4px; background: var(--border); margin-bottom: 8px; }
+  .v-bar.a { background: var(--grad); width: 65%; }
+  .v-bar.b { width: 45%; }
+  .about-badge { position: absolute; bottom: 20px; right: 20px; background: var(--grad); color: #fff; padding: 10px 18px; border-radius: 3px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.07em; }
+
+  /* DORES */
+  #dores { background: var(--black); }
+  .dores-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 20px; margin-top: 56px; }
+  .dor-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 32px; transition: all 0.3s; position: relative; overflow: hidden; }
+  .dor-card::before { content: ''; position: absolute; top:0;left:0;right:0; height: 2px; background: linear-gradient(90deg,#c94f3c,transparent); opacity: 0; transition: opacity 0.3s; }
+  .dor-card:hover { border-color: rgba(201,79,60,0.3); transform: translateY(-4px); }
+  .dor-card:hover::before { opacity: 1; }
+  .dor-icon { width: 44px; height: 44px; background: rgba(201,79,60,0.1); border: 1px solid rgba(201,79,60,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 20px; }
+  .dor-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+  .dor-card p { font-size: 14px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* SOLUCOES */
+  #solucoes { background: var(--surface); }
+  .sol-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 2px; margin-top: 56px; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .sol-item { background: var(--surface2); padding: 40px 36px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background 0.3s; position: relative; }
+  .sol-item:hover { background: var(--surface3); }
+  .sol-num { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: rgba(255,255,255,0.03); line-height: 1; position: absolute; top: 20px; right: 24px; }
+  .sol-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+  .sol-item h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .sol-item p { font-size: 14px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+  .sol-tag { display: inline-block; margin-top: 16px; background: var(--accent-glow); border: 1px solid rgba(255,92,58,0.2); color: var(--accent); font-size: 11px; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; font-weight: 500; }
+
+  /* DIFERENCIAIS */
+  #diferenciais { background: var(--black); }
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 56px; }
+  .diff-list { display: flex; flex-direction: column; gap: 20px; }
+  .diff-item { display: flex; gap: 20px; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; transition: all 0.3s; }
+  .diff-item:hover { border-color: rgba(255,92,58,0.3); }
+  .diff-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; min-width: 32px; line-height: 1.2; }
+  .diff-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .diff-item p { font-size: 13px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+  .diff-visual { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 48px 40px; text-align: center; position: sticky; top: 120px; }
+  .diff-visual-big { font-family: 'Syne', sans-serif; font-size: 80px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 16px; }
+  .diff-visual p { color: var(--muted); font-size: 14px; line-height: 1.6; font-weight: 300; }
+  .diff-divider { width: 48px; height: 2px; background: var(--grad); margin: 24px auto; border-radius: 2px; }
+  .diff-check { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; text-align: left; }
+  .diff-check-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text); }
+  .diff-check-item::before { content: '✓'; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; font-size: 12px; }
+
+  /* PLANOS */
+  #planos { background: var(--surface); }
+  .planos-grid { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 56px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .plano-card { background: var(--surface2); padding: 48px 34px; border-right: 1px solid var(--border); transition: all 0.35s; position: relative; display: flex; flex-direction: column; }
+  .plano-card:last-child { border-right: none; }
+  .plano-card.featured { background: var(--surface3); border-left: 1px solid rgba(255,92,58,0.25); border-right: 1px solid rgba(255,92,58,0.25); z-index: 1; }
+  .plano-card.featured::before { content: 'MAIS COMPLETO'; position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--grad); color: #fff; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.12em; padding: 5px 18px; border-radius: 0 0 6px 6px; }
+  .plano-card:hover:not(.featured) { background: var(--surface3); transform: translateY(-4px); border-color: rgba(255,92,58,0.2); }
+  .plano-tier { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .plano-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; line-height: 1.25; }
+  .plano-desc { font-size: 13px; color: var(--muted); margin-bottom: 32px; line-height: 1.6; font-weight: 300; }
+  .plano-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; flex: 1; }
+  .plano-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--text); line-height: 1.4; }
+  .plano-item-icon { color: var(--accent); font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+  .plano-cta { display: block; text-align: center; padding: 14px 24px; border: 1px solid var(--border); border-radius: 3px; color: var(--text); text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; transition: all 0.25s; margin-top: auto; }
+  .plano-cta:hover { border-color: var(--accent); color: var(--accent); }
+  .plano-card.featured .plano-cta { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 6px 24px rgba(255,92,58,0.3); }
+  .plano-card.featured .plano-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* CTA */
+  #cta-final { background: var(--black); padding: 140px 5%; text-align: center; position: relative; overflow: hidden; }
+  .cta-glow { position: absolute; width: 800px; height: 400px; background: radial-gradient(ellipse,rgba(255,60,47,0.08) 0%,transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+  #cta-final h2 { font-size: clamp(32px,5vw,62px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; max-width: 740px; margin: 0 auto 20px; position: relative; }
+  #cta-final > .section-inner > p { font-size: 17px; color: var(--muted); max-width: 480px; margin: 0 auto 56px; font-weight: 300; line-height: 1.7; position: relative; }
+
+  .cta-form { max-width: 540px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 48px; text-align: left; position: relative; }
+  .cta-form::before { content: ''; position: absolute; top:0;left:0;right:0; height: 2px; background: var(--grad); border-radius: 10px 10px 0 0; }
+  .form-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; font-weight: 300; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .form-group label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .form-group input, .form-group select { background: var(--surface2); border: 1px solid var(--border); border-radius: 3px; padding: 14px 16px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s; appearance: none; }
+  .form-group input::placeholder { color: var(--muted); }
+  .form-group input:focus, .form-group select:focus { border-color: rgba(255,92,58,0.4); }
+  .form-group select { cursor: pointer; }
+  .form-group select option { background: var(--surface2); color: var(--text); }
+  .form-submit { width: 100%; padding: 16px; background: var(--grad); border: none; border-radius: 3px; color: #fff; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; margin-top: 8px; box-shadow: 0 6px 28px rgba(255,92,58,0.35); }
+  .form-submit:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 10px 36px rgba(255,92,58,0.5); }
+  .form-or { text-align: center; margin: 20px 0 0; font-size: 13px; color: var(--muted); }
+  .form-wa { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; padding: 13px 24px; background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.25); border-radius: 3px; text-decoration: none; color: #25d366; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.05em; transition: all 0.25s; }
+  .form-wa:hover { background: rgba(37,211,102,0.18); border-color: rgba(37,211,102,0.45); transform: translateY(-1px); }
+  .form-wa svg { width: 20px; height: 20px; fill: #25d366; flex-shrink: 0; }
+  .form-privacy { text-align: center; margin-top: 14px; font-size: 11px; color: var(--muted); }
+
+  footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 5%; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .footer-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  footer p { font-size: 12px; color: var(--muted); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .nav-mobile { display: flex; align-items: center; gap: 12px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { height: 240px; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .diff-visual { position: static; }
+    .planos-grid { grid-template-columns: 1fr; border-radius: 6px; }
+    .plano-card { border-right: none; border-bottom: 1px solid var(--border); }
+    .plano-card.featured { border-left: 1px solid rgba(255,92,58,0.25); border-right: 1px solid rgba(255,92,58,0.25); }
+    .hero-stats { gap: 28px; }
+    .cta-form { padding: 32px 22px; }
+    .wa-float { bottom: 18px; right: 18px; }
+  }
+  @media (max-width: 600px) {
+    .dores-grid { grid-template-columns: 1fr; }
+    .sol-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5521998784138?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sepol%20Creative%20e%20gostaria%20de%20solicitar%20uma%20proposta%20para%20minha%20empresa." target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-tooltip">Falar no WhatsApp</span>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo-wrap">
+    <span class="logo-text">Sepol Creative</span>
+  </a>
+  <ul>
+    <li><a href="#quem-somos">Sobre</a></li>
+    <li><a href="#solucoes">Soluções</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#cta-final" class="nav-cta">Solicitar proposta</a></li>
+  </ul>
+  <div class="nav-mobile">
+    <a href="#cta-final" class="btn-primary" style="padding:10px 18px;font-size:12px;">Proposta</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Estratégia criativa para performance</div>
+    <h1 class="hero-headline">Criativos que<br>transformam tráfego<br>em <em>vendas reais</em></h1>
+    <p class="hero-sub">Não fazemos só conteúdo bonito. Criamos estratégias visuais que vendem — pensadas para cada etapa do funil, testadas para gerar resultado.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5521998784138?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sepol%20Creative%20e%20gostaria%20de%20solicitar%20uma%20proposta%20para%20minha%20empresa." target="_blank" class="btn-primary">
+        Solicitar proposta
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#planos" class="btn-ghost">Ver planos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">3×</span><span class="stat-label">Aumento médio em conversão</span></div>
+      <div class="stat-item"><span class="stat-num">100+</span><span class="stat-label">Campanhas estratégicas</span></div>
+      <div class="stat-item"><span class="stat-num">360°</span><span class="stat-label">Visão criativa e de dados</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Tráfego Pago</span><span class="marquee-item">Criativos para Anúncios</span><span class="marquee-item">Identidade Visual</span><span class="marquee-item">Estratégia de Funil</span><span class="marquee-item">Produção Audiovisual</span><span class="marquee-item">Design Estratégico</span><span class="marquee-item">Performance e ROI</span><span class="marquee-item">Gerenciamento de Redes</span><span class="marquee-item">Tráfego Pago</span><span class="marquee-item">Criativos para Anúncios</span><span class="marquee-item">Identidade Visual</span><span class="marquee-item">Estratégia de Funil</span><span class="marquee-item">Produção Audiovisual</span><span class="marquee-item">Design Estratégico</span><span class="marquee-item">Performance e ROI</span><span class="marquee-item">Gerenciamento de Redes</span>
+  </div>
+</div>
+
+<!-- QUEM SOMOS -->
+<section id="quem-somos">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="eyebrow reveal">Quem somos</div>
+        <h2 class="section-title reveal reveal-delay-1">Não somos uma agência.<br>Somos seu parceiro<br>de crescimento.</h2>
+        <p class="reveal reveal-delay-2">A <strong>Sepol Creative</strong> nasceu da combinação de dois mundos que raramente se encontram: <strong>criatividade de verdade</strong> e <strong>visão estratégica de performance</strong>. Cada peça que produzimos é pensada para converter — não só para impressionar.</p>
+        <p class="reveal reveal-delay-3">Trabalhamos com marcas que querem escalar. Que cansaram de pagar por criativos que não trazem retorno. Que entendem que <strong>conteúdo sem estratégia é custo, não investimento</strong>.</p>
+        <p class="reveal reveal-delay-4">Nossa missão: transformar seu investimento em tráfego no maior ativo do seu negócio.</p>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="about-inner">
+          <div class="v-card"><div class="v-bar a"></div><div class="v-bar"></div><div class="v-bar b"></div></div>
+          <div class="v-card" style="width:70%;align-self:flex-end;"><div class="v-bar a" style="width:80%"></div><div class="v-bar"></div></div>
+        </div>
+        <div class="about-badge">Estratégia + Criatividade</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DORES -->
+<section id="dores">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow reveal">Reconhece alguma dessas situações?</div>
+      <h2 class="section-title reveal reveal-delay-1">Se você chegou aqui,<br>provavelmente está<br>passando por isso.</h2>
+    </div>
+    <div class="dores-grid">
+      <div class="dor-card reveal"><div class="dor-icon">📉</div><h3>Anúncios que não convertem</h3><p>Você investe em tráfego, os cliques chegam — mas as vendas não aparecem. O problema raramente é o público, é o criativo.</p></div>
+      <div class="dor-card reveal reveal-delay-1"><div class="dor-icon">💸</div><h3>Dinheiro indo embora sem retorno</h3><p>Cada real em tráfego sem criativo estratégico é dinheiro desperdiçado. ROI baixo e frustração constante.</p></div>
+      <div class="dor-card reveal reveal-delay-2"><div class="dor-icon">🎨</div><h3>Criativos bonitos que não vendem</h3><p>Estética sem estratégia é só decoração. Muitas marcas erram ao priorizar o belo em vez do que de fato converte.</p></div>
+      <div class="dor-card reveal reveal-delay-3"><div class="dor-icon">🧩</div><h3>Falta de estratégia no conteúdo</h3><p>Postar por postar não gera resultado. Sem plano alinhado ao funil de vendas, o esforço se perde no ruído.</p></div>
+      <div class="dor-card reveal"><div class="dor-icon">📊</div><h3>CPL alto e ROI difícil de justificar</h3><p>Custo por lead nas alturas, qualidade questionável. Sinal de que criativos e segmentação precisam de revisão urgente.</p></div>
+      <div class="dor-card reveal reveal-delay-1"><div class="dor-icon">⏱️</div><h3>Sem tempo para otimizar e testar</h3><p>A operação do negócio consome tudo. A parte estratégica fica em segundo plano — e os resultados mostram isso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCOES -->
+<section id="solucoes">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow reveal">O que solucionamos</div>
+      <h2 class="section-title reveal reveal-delay-1">Da estratégia à conversão.<br>Cada etapa,<br>pensada para vender.</h2>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-item reveal"><span class="sol-num">01</span><span class="sol-icon">🎯</span><h3>Criativos pensados para venda</h3><p>Cada frame, texto e imagem construídos para gerar ação — não apenas apreciação visual.</p><span class="sol-tag">Alta Conversão</span></div>
+      <div class="sol-item reveal reveal-delay-1"><span class="sol-num">02</span><span class="sol-icon">🧠</span><h3>Estratégia baseada em comportamento</h3><p>Entendemos como seu consumidor pensa, sente e decide — e usamos isso a favor da conversão.</p><span class="sol-tag">Psicologia do Consumidor</span></div>
+      <div class="sol-item reveal reveal-delay-2"><span class="sol-num">03</span><span class="sol-icon">🔁</span><h3>Conteúdo otimizado para retenção</h3><p>Vídeos e artes que prendem atenção nos primeiros segundos e conduzem até a conversão.</p><span class="sol-tag">Engajamento Real</span></div>
+      <div class="sol-item reveal"><span class="sol-num">04</span><span class="sol-icon">⚡</span><h3>Integração com tráfego pago</h3><p>Criativos e campanhas construídos em conjunto — não isolados. O resultado é sinérgico.</p><span class="sol-tag">Alinhamento Total</span></div>
+      <div class="sol-item reveal reveal-delay-1"><span class="sol-num">05</span><span class="sol-icon">📈</span><h3>Escala por testes e variações</h3><p>Múltiplas versões, análise de dados e iteração constante para escalar o que funciona.</p><span class="sol-tag">Crescimento Escalável</span></div>
+      <div class="sol-item reveal reveal-delay-2"><span class="sol-num">06</span><span class="sol-icon">🔍</span><h3>Relatórios claros e acionáveis</h3><p>Dados que você entende — para tomar decisões rápidas com confiança.</p><span class="sol-tag">Transparência Total</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow reveal">Como agregamos valor</div>
+      <h2 class="section-title reveal reveal-delay-1">Nosso diferencial<br>está em como<br>pensamos.</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-list">
+        <div class="diff-item reveal"><span class="diff-num">01</span><div><h4>Direção Criativa Estratégica</h4><p>Cada projeto tem uma inteligência por trás — não apenas execução. Pensamos no porquê antes do como.</p></div></div>
+        <div class="diff-item reveal reveal-delay-1"><span class="diff-num">02</span><div><h4>Roteirização Focada em Conversão</h4><p>Scripts com gatilhos mentais, jornada do consumidor e copywriting de resposta direta.</p></div></div>
+        <div class="diff-item reveal reveal-delay-2"><span class="diff-num">03</span><div><h4>Produção Ágil e Adaptável</h4><p>Entregamos com velocidade sem abrir mão da qualidade. Adaptamos formato para cada plataforma.</p></div></div>
+        <div class="diff-item reveal"><span class="diff-num">04</span><div><h4>Visão de Marketing + Dados</h4><p>Não separamos criativo de número. Cada decisão é orientada por métricas e comportamento real.</p></div></div>
+        <div class="diff-item reveal reveal-delay-1"><span class="diff-num">05</span><div><h4>Otimização Contínua</h4><p>Não entregamos e esquecemos. Monitoramos, testamos e melhoramos continuamente os resultados.</p></div></div>
+      </div>
+      <div class="diff-visual reveal reveal-delay-2">
+        <div class="diff-visual-big">97%</div>
+        <div class="diff-divider"></div>
+        <p>dos nossos clientes reportam melhora significativa nos resultados após o primeiro mês de parceria.</p>
+        <div class="diff-check">
+          <div class="diff-check-item">Acompanhamento estratégico contínuo</div>
+          <div class="diff-check-item">Foco em resultado real e mensurável</div>
+          <div class="diff-check-item">Parceria de longo prazo</div>
+          <div class="diff-check-item">Comunicação clara e direta</div>
+          <div class="diff-check-item">Adaptação rápida ao mercado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="section-inner">
+    <div class="section-header" style="text-align:center;">
+      <div class="eyebrow reveal" style="justify-content:center;">Nossos planos</div>
+      <h2 class="section-title reveal reveal-delay-1">Escolha o nível certo<br>para escalar seu negócio.</h2>
+      <p class="reveal reveal-delay-2" style="color:var(--muted);max-width:480px;margin:16px auto 0;font-weight:300;font-size:16px;">Cada plano é pensado para uma fase diferente do crescimento — com o mesmo compromisso com resultado.</p>
+    </div>
+    <div class="planos-grid">
+      <div class="plano-card reveal">
+        <div class="plano-tier">Plano 01</div>
+        <h3>Audiovisual</h3>
+        <p class="plano-desc">Ideal para começar com conteúdo profissional e anúncios bem produzidos.</p>
+        <div class="plano-items">
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Captação de vídeos (mobile ou câmera profissional)</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Criação de criativos para anúncios</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Planejamento de conteúdo (vídeos e fotos)</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Gerenciamento de redes sociais</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Organização de links (ex: Linktree)</div>
+        </div>
+        <a href="https://wa.me/5521998784138?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sepol%20Creative%20e%20tenho%20interesse%20no%20Plano%20Audiovisual.%20Podemos%20conversar%3F" target="_blank" class="plano-cta">Solicitar proposta →</a>
+      </div>
+      <div class="plano-card featured reveal reveal-delay-1">
+        <div class="plano-tier">Plano 02</div>
+        <h3>Audiovisual<br>+ Design</h3>
+        <p class="plano-desc">Para marcas que querem presença visual sólida e criativos que convertem.</p>
+        <div class="plano-items">
+          <div class="plano-item"><span class="plano-item-icon" style="color:var(--accent)">✦</span>Tudo do Plano Audiovisual</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Posts mensais estratégicos</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Carrosséis de alta conversão</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Artes para feed e stories</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Design para anúncios, capas e destaques</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Fortalecimento da identidade visual</div>
+        </div>
+        <a href="https://wa.me/5521998784138?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sepol%20Creative%20e%20tenho%20interesse%20no%20Plano%20Audiovisual%20%2B%20Design.%20Podemos%20conversar%3F" target="_blank" class="plano-cta">Solicitar proposta →</a>
+      </div>
+      <div class="plano-card reveal reveal-delay-2">
+        <div class="plano-tier">Plano 03</div>
+        <h3>Audiovisual<br>+ Design<br>+ Tráfego</h3>
+        <p class="plano-desc">Solução completa para escalar com inteligência — criativo, design e tráfego integrados.</p>
+        <div class="plano-items">
+          <div class="plano-item"><span class="plano-item-icon" style="color:var(--accent)">✦</span>Tudo dos Planos anteriores</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Estruturação de campanhas pagas</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Estratégia de funil completa</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Definição de público-alvo</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Relatórios de desempenho</div>
+          <div class="plano-item"><span class="plano-item-icon">▸</span>Otimização contínua de campanhas</div>
+        </div>
+        <a href="https://wa.me/5521998784138?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sepol%20Creative%20e%20tenho%20interesse%20no%20Plano%20Completo%20com%20Tr%C3%A1fego%20Pago.%20Podemos%20conversar%3F" target="_blank" class="plano-cta">Solicitar proposta →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-glow"></div>
+  <div class="section-inner" style="position:relative;">
+    <div class="eyebrow reveal" style="justify-content:center;margin-bottom:24px;">Próximo passo</div>
+    <h2 class="reveal reveal-delay-1">Pronto para escalar com<br><span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">criativos estratégicos?</span></h2>
+    <p class="reveal reveal-delay-2">Preencha abaixo ou fale direto no WhatsApp. Respondemos em até 24 horas úteis.</p>
+    <div class="cta-form reveal reveal-delay-3">
+      <div class="form-title">Solicite sua proposta</div>
+      <div class="form-sub">Sem compromisso — entendemos o seu negócio primeiro.</div>
+      <div class="form-group">
+        <label>Seu nome</label>
+        <input type="text" id="fname" placeholder="Como devemos te chamar?">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" id="phone" placeholder="(21) 00000-0000">
+      </div>
+      <div class="form-group">
+        <label>Tipo de negócio</label>
+        <select id="business">
+          <option value="" disabled selected>Selecione seu segmento</option>
+          <option>E-commerce</option>
+          <option>Serviços locais</option>
+          <option>Infoprodutos / Cursos</option>
+          <option>Saúde e Bem-estar</option>
+          <option>Beleza e Estética</option>
+          <option>Alimentação e Gastronomia</option>
+          <option>Moda e Lifestyle</option>
+          <option>Imóveis</option>
+          <option>Tecnologia / SaaS</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <button class="form-submit" id="submitBtn" onclick="handleSubmit()">Solicitar proposta agora</button>
+      <div class="form-or">ou fale diretamente</div>
+      <a href="https://wa.me/5521998784138?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sepol%20Creative%20e%20gostaria%20de%20solicitar%20uma%20proposta%20para%20minha%20empresa." target="_blank" class="form-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp agora
+      </a>
+      <p class="form-privacy">🔒 Seus dados estão seguros. Sem spam, prometemos.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">Sepol Creative</span>
+  <p>© 2025 Sepol Creative. Todos os direitos reservados.</p>
+  <p>Criativos que transformam tráfego em vendas.</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  (function anim(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+  document.querySelectorAll('a,button,.dor-card,.plano-card,.diff-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.6)';ring.style.borderColor='rgba(255,92,58,0.7)';cursor.style.transform='translate(-50%,-50%) scale(0.5)';});
+    el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(255,92,58,0.45)';cursor.style.transform='translate(-50%,-50%) scale(1)';});
+  });
+  if('ontouchstart' in window){cursor.style.display='none';ring.style.display='none';}
+
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').style.padding=window.scrollY>60?'13px 5%':'20px 5%';});
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+
+  document.getElementById('phone').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'');if(v.length<=11){v=v.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v;}});
+
+  function handleSubmit(){
+    const name=document.getElementById('fname').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const biz=document.getElementById('business').value;
+    const btn=document.getElementById('submitBtn');
+    if(!name||!phone||!biz){
+      btn.style.background='#c94f3c';btn.textContent='Preencha todos os campos';
+      setTimeout(()=>{btn.style.background='';btn.textContent='Solicitar proposta agora';},2000);return;
+    }
+    const msg=`Olá! Me chamo ${name} e vim pelo site da Sepol Creative. Tenho um negócio de ${biz} e meu WhatsApp é ${phone}. Gostaria de solicitar uma proposta!`;
+    window.open('https://wa.me/5521998784138?text='+encodeURIComponent(msg),'_blank');
+    btn.textContent='✓ Redirecionando para o WhatsApp...';btn.style.background='#3a9e72';btn.disabled=true;
+  }
+</script>
+</body>
+</html>
